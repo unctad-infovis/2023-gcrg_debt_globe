@@ -1,7 +1,7 @@
-import React, { useState, useEffect } from "react";
-import "../styles/styles.less";
+import React, { useState, useEffect } from 'react';
+import '../styles/styles.less';
 
-import ThreeScene from "./ThreeScene.jsx";
+import ThreeScene from './ThreeScene.jsx';
 
 // Load helpers.
 // import formatNr from './helpers/FormatNr.js';
@@ -14,9 +14,9 @@ function App() {
   const [data, setData] = useState({});
 
   useEffect(() => {
-    const data_file = window.location.href.includes("unctad.org")
-      ? "https://storage.unctad.org/2023-gcrg_debt_globe/assets/data/UNWorldmap.geojson"
-      : "./assets/data/UNWorldmap.geojson";
+    const data_file = window.location.href.includes('unctad.org')
+      ? 'https://storage.unctad.org/2023-gcrg_debt_globe/assets/data/UNWorldmap.geojson'
+      : './assets/data/UNWorldmap.geojson';
     try {
       fetch(data_file)
         .then((response) => {

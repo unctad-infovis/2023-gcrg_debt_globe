@@ -31,7 +31,7 @@ function ThreeScene() {
     // sphere
     /// /image
     const loader = new THREE.TextureLoader();
-    const image = loader.load('./assets/images/globe.png');
+    const image = loader.load('./assets/img/globe3.jpg');
     image.colorSpace = THREE.SRGBColorSpace;
 
     const earthImgMaterial = new THREE.MeshBasicMaterial({
