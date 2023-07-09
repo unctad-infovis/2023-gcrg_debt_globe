@@ -9,10 +9,11 @@
   width: 100vw;
   height: 100vh;
 
-  .wrapper {
+  .wrapperGlobe {
     width: 100%;
     height: 100%;
     position: relative;
+    background: radial-gradient(circle, @unblue 0%, transparent 52%);
 
     .threeCanvas {
       width: 100%;
@@ -40,6 +41,9 @@
         background-color: none;
         border: 0.5px solid @ungrey;
         opacity: 0.3;
+        box-sizing: content-box;
+        height: 0;
+        margin: 8px 0px;
       }
 
       .switch {

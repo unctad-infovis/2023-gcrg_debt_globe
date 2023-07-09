@@ -26,17 +26,7 @@ function ThreeScene({ geoJSON }) {
   const [tooltipCoords, setTooltipCoords] = useState([0, 0]);
   const [showTooltip, setShowTooltip] = useState(false);
   const [drag, setDrag] = useState(false);
-
-  // const onClick = () => {
-  //   console.log('here');
-  //   // if (tooltipData && showTooltip) {
-  //   const url = window.location.href.includes('unctad.org')
-  //     ? `/world-of-debt/debt-at-a-glance?id=${tooltipData.id}`
-  //     : `https://unctad.org/world-of-debt/debt-at-a-glance?id=${tooltipData.id}`;
-
-  //   window.location = url;
-  //   // }
-  // };
+  const [endTime, setEndTime] = useState(0);
 
   useEffect(() => {
     // variables
@@ -158,6 +148,7 @@ function ThreeScene({ geoJSON }) {
           );
 
           threeRef.current.style.cursor = 'pointer';
+
           setTooltipData(country);
           setTooltipCoords([
             xScale((event.clientX / width) * 2 - 1),
@@ -180,6 +171,7 @@ function ThreeScene({ geoJSON }) {
     };
 
     const onDragStart = () => {
+      setEndTime(Date.now());
       setDrag(true);
       if (highlightMaterial.opacity !== 0) {
         highlightMaterial.opacity = 0;
@@ -208,9 +200,14 @@ function ThreeScene({ geoJSON }) {
   }, [height, width, geoJSON]);
 
   return (
-    <div className="wrapper" ref={wrapperRef}>
+    <div className="wrapperGlobe" ref={wrapperRef}>
       {tooltipData && showTooltip && !drag && (
-        <Tooltip data={tooltipData} coords={tooltipCoords} offset={offset} />
+        <Tooltip
+          data={tooltipData}
+          coords={tooltipCoords}
+          offset={offset}
+          time={endTime}
+        />
       )}
       <div className="threeCanvas" ref={threeRef} role="presentation" />
       <canvas

@@ -1,7 +1,28 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import PropTypes from 'prop-types';
 
-function Tooltip({ data, coords, offset }) {
+function Tooltip({
+  data, coords, offset, time
+}) {
+  const onClickofGlobeCountry = () => {
+    const difference = Date.now() - time;
+
+    if (difference < 200) {
+      const url = window.location.href.includes('unctad.org')
+        ? `/world-of-debt/debt-at-a-glance?id=${data.id}`
+        : `https://unctad.org/world-of-debt/debt-at-a-glance?id=${data.id}`;
+
+      window.location = url;
+    }
+  };
+
+  useEffect(() => {
+    window.addEventListener('click', onClickofGlobeCountry);
+    return () => {
+      window.removeEventListener('click', onClickofGlobeCountry);
+    };
+  });
+
   return (
     <div
       className="tooltip-globe"
@@ -22,12 +43,16 @@ function Tooltip({ data, coords, offset }) {
 }
 
 Tooltip.propTypes = {
-  data: PropTypes.shape({ id_display: PropTypes.string.isRequired }).isRequired,
+  data: PropTypes.shape({
+    id_display: PropTypes.string.isRequired,
+    id: PropTypes.string,
+  }).isRequired,
   coords: PropTypes.arrayOf(PropTypes.number).isRequired,
   offset: PropTypes.shape({
     left: PropTypes.number,
     top: PropTypes.number,
   }).isRequired,
+  time: PropTypes.number.isRequired,
 };
 
 export default Tooltip;
