@@ -1,0 +1,29 @@
+import { geoPath, geoEquirectangular } from 'd3';
+import { Texture } from 'three';
+
+function drawHighlight(canvas, geoJSON) {
+  const p = geoEquirectangular().translate([1090, 512]).scale(326);
+
+  const mapContext = canvas.getContext('2d');
+  mapContext.imageSmoothingEnabled = false;
+  mapContext.clearRect(0, 0, 2048, 1024);
+
+  if (!geoJSON || !mapContext) {
+    return null;
+  }
+
+  const mapPath = geoPath().projection(p).context(mapContext);
+
+  mapContext.fillStyle = '#d1b92c'; // XXX the color of the hover
+  mapContext.beginPath();
+  mapPath(geoJSON);
+  mapContext.fill();
+
+  const texture = new Texture(mapContext.canvas);
+  texture.needsUpdate = true;
+  mapContext.canvas.remove();
+
+  return texture;
+}
+
+export default drawHighlight;

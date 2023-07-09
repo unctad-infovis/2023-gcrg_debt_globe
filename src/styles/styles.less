@@ -4,8 +4,8 @@
 
 #app-root-2023-gcrg_debt_globe .app {
   font-family: Roboto, "Helvetica Neue", Helvetica, Arial, sans-serif;
-  width: 60vw;
-  height: 60vh;
+  width: 600px;
+  height: 541px;
 
   .wrapper {
     width: 100%;
@@ -17,13 +17,36 @@
       height: 100%;
     }
 
-    .tooltip {
-      background-color: white;
-      border: 1px solid @ungrey;
-      padding: 12px;
+    .tooltip-globe {
       position: absolute;
-      margin-left: 2px;
-      margin-top: 2px;
+      width: 100px;
+      background-color: white;
+      font-size: 14px;
+      padding: 8px 12px;
+      border: 1px solid hsla(24, 11%, 64%, 0.3);
+      border-radius: 12px;
+      z-index: 100;
+      filter: drop-shadow(0 0 0.75rem #ededed);
+
+      .title {
+        margin: 0 0 0.25rem;
+        font-weight: bold;
+        color: #000;
+      }
+
+      hr {
+        background-color: none;
+        border: 0.5px solid @ungrey;
+        opacity: 0.3;
+      }
+
+      .switch {
+        color: #6e6259;
+        font-size: 12px;
+        margin: 0;
+        padding: 0;
+        font-style: italic;
+      }
     }
   }
 }

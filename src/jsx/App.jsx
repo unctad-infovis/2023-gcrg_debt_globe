@@ -1,7 +1,7 @@
-import React, { useState, useEffect } from "react";
-import "../styles/styles.less";
+import React, { useState, useEffect } from 'react';
+import '../styles/styles.less';
 
-import ThreeScene from "./ThreeScene.jsx";
+import ThreeScene from './ThreeScene.jsx';
 
 // Load helpers.
 
@@ -12,9 +12,9 @@ function App() {
   const [data, setData] = useState({});
 
   useEffect(() => {
-    const data_file = window.location.href.includes("unctad.org")
-      ? "https://storage.unctad.org/2023-gcrg_debt_globe/assets/data/Map.geojson"
-      : "./assets/data/Map.geojson";
+    const data_file = window.location.href.includes('unctad.org')
+      ? 'https://storage.unctad.org/2023-gcrg_debt_globe/assets/data/Map.geojson'
+      : './assets/data/Map.geojson';
     try {
       fetch(data_file)
         .then((response) => {
@@ -70,7 +70,7 @@ function App() {
 
   return (
     <div className="app">
-      <ThreeScene geoJSON={data.features || []} />
+      {data && <ThreeScene geoJSON={data.features || []} />}
       <noscript>Your browser does not support JavaScript!</noscript>
     </div>
   );
