@@ -133,10 +133,7 @@ function ThreeScene({ geoJSON }) {
     const onPointerMove = (event) => {
       const rect = renderer.domElement.getBoundingClientRect();
       // 38 for 512?
-      pointer.x = ((event.clientX - width * 0.063 - rect.left)
-          / (rect.right - rect.left))
-          * 2
-        - 1;
+      pointer.x = ((event.clientX - rect.left) / (rect.right - rect.left)) * 2 - 1;
       pointer.y = -((event.clientY - rect.top) / (rect.bottom - rect.top)) * 2 + 1;
 
       RAYCASTER.setFromCamera(pointer, camera);
@@ -147,7 +144,7 @@ function ThreeScene({ geoJSON }) {
         const longScale = scaleLinear().domain([0, 1]).range([-180, 180]);
         const latScale = scaleLinear().domain([0, 1]).range([-90, 90]);
 
-        const pixelX = intersect.uv.x;
+        const pixelX = intersect.uv.x - 0.031;
         const pixelY = intersect.uv.y;
 
         const lat = latScale(pixelY);
