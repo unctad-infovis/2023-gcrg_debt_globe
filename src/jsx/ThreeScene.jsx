@@ -103,7 +103,7 @@ function ThreeScene({ geoJSON }) {
     // second canvas sphere -- for showing fill of highlighted country
     const highlightMaterial = new THREE.MeshBasicMaterial({
       transparent: true,
-      opacity: 1,
+      opacity: 0.7,
     });
     const highlightMesh = new THREE.Mesh(sphereGeometry, highlightMaterial);
     scene.add(highlightMesh);
@@ -191,7 +191,7 @@ function ThreeScene({ geoJSON }) {
 
     const onDragEnd = () => {
       setDrag(false);
-      highlightMaterial.opacity = 1;
+      highlightMaterial.opacity = 0.7;
     };
 
     const divRef = threeRef.current;
