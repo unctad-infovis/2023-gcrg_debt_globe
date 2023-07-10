@@ -102,6 +102,7 @@ function ThreeScene({ geoJSON }) {
     setHeight(wrapperRef.current.clientHeight);
     setWidth(wrapperRef.current.clientWidth);
     setOffset(wrapperRef.current.getBoundingClientRect());
+    console.log(threeRef.current);
     threeRef.current.innerHTML = '';
     threeRef.current.appendChild(renderer.domElement);
 
@@ -185,14 +186,12 @@ function ThreeScene({ geoJSON }) {
 
     const divRef = threeRef.current;
     divRef.addEventListener('mousemove', onPointerMove);
-    // divRef.addEventListener('click', onClick);
     controls.addEventListener('start', onDragStart);
     controls.addEventListener('end', onDragEnd);
     window.addEventListener('resize', handleResize);
 
     return () => {
       divRef.removeEventListener('mousemove', onPointerMove);
-      // divRef.removeEventListener('click', onClick);
       controls.removeEventListener('start', onDragStart);
       controls.removeEventListener('end', onDragEnd);
       window.removeEventListener('resize', handleResize);
@@ -200,7 +199,7 @@ function ThreeScene({ geoJSON }) {
   }, [height, width, geoJSON]);
 
   return (
-    <div className="wrapperGlobe" ref={wrapperRef}>
+    <div className="globe-wrapper" ref={wrapperRef}>
       {tooltipData && showTooltip && !drag && (
         <Tooltip
           data={tooltipData}
@@ -209,16 +208,16 @@ function ThreeScene({ geoJSON }) {
           time={endTime}
         />
       )}
-      <div className="threeCanvas" ref={threeRef} role="presentation" />
+      <div className="globe-threeCanvas" ref={threeRef} role="presentation" />
       <canvas
-        className="mapCanvas"
+        className="globe-mapCanvas"
         ref={canvasRef}
         width={2048}
         height={1024}
         style={{ width: '100%', height: '100%' }}
       />
       <canvas
-        className="highlightCanvas"
+        className="globe-highlightCanvas"
         ref={highlightRef}
         width={2048}
         height={1024}

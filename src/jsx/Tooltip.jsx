@@ -25,19 +25,19 @@ function Tooltip({
 
   return (
     <div
-      className="tooltip-globe"
+      className="globe-tooltip"
       style={{
         left: coords[0] + 3 - offset.left,
         top: coords[1] + 3 - offset.top + window.scrollY,
       }}
     >
-      <span className="title">
+      <span className="globe-title">
         {' '}
         {data.id_display}
       </span>
 
-      <hr />
-      <p className="switch">Click to navigate to dashboard</p>
+      <hr className="globe-hr" />
+      <p className="globe-switch">Click to navigate to dashboard</p>
     </div>
   );
 }
