@@ -1,4 +1,6 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, {
+  useEffect, useRef, useState, memo
+} from 'react';
 import '../styles/styles.less';
 import PropTypes from 'prop-types';
 import * as THREE from 'three';
@@ -20,6 +22,7 @@ function ThreeScene({ geoJSON }) {
   const [height, setHeight] = useState(0);
   const [width, setWidth] = useState(0);
   const [offset, setOffset] = useState({ top: 0, left: 0 });
+  const [scrollHeight, setScrollHeight] = useState(window.scrollY);
 
   // store tooltip values
   const [tooltipData, setTooltipData] = useState(null);
@@ -46,7 +49,8 @@ function ThreeScene({ geoJSON }) {
       0.1,
       10000
     );
-    camera.position.z = 4000;
+    camera.position.z = 500;
+    camera.position.y = 100;
 
     // renderer
     const renderer = new THREE.WebGLRenderer({
@@ -59,28 +63,42 @@ function ThreeScene({ geoJSON }) {
     const controls = new OrbitControls(camera, renderer.domElement);
     controls.enableZoom = false;
     controls.autoRotate = true;
-    controls.autoRotateSpeed = -1.5;
-    // update on move
-    const animate = () => {
-      requestAnimationFrame(animate);
-      controls.update();
-      renderer.render(scene, camera);
-    };
+    controls.autoRotateSpeed = -3;
+
+    // light
+    const light = new THREE.DirectionalLight(0xffffff, 1.1);
+    light.position.set(3, 5, 3);
+    scene.add(light);
+
     // globe sphere
     const sphereGeometry = new THREE.SphereGeometry(radius, 100, 100);
     const img_file = window.location.href.includes('unctad.org')
       ? 'https://storage.unctad.org/2023-gcrg_debt_globe/assets/img/globe3.jpg'
       : './assets/img/globe3.jpg';
-    const image = new THREE.TextureLoader().load(img_file, animate);
+
+    // update on move
+    const animate = () => {
+      requestAnimationFrame(animate);
+      controls.update();
+      light.position.copy(camera.position);
+      renderer.render(scene, camera);
+    };
+
+    const imageLoad = (img) => {
+      if (height > 0 && width > 0) {
+        const sphereMaterial = new THREE.MeshPhongMaterial({
+          map: img,
+          side: THREE.DoubleSide,
+        });
+
+        const sphereMesh = new THREE.Mesh(sphereGeometry, sphereMaterial);
+        scene.add(sphereMesh);
+
+        animate();
+      }
+    };
+    const image = new THREE.TextureLoader().load(img_file, (img) => imageLoad(img));
     image.colorSpace = THREE.SRGBColorSpace;
-
-    const sphereMaterial = new THREE.MeshBasicMaterial({
-      map: image,
-      side: THREE.DoubleSide,
-    });
-
-    const sphereMesh = new THREE.Mesh(sphereGeometry, sphereMaterial);
-    scene.add(sphereMesh);
 
     // canvas sphere -- for country borders
     const canvasMaterial = new THREE.MeshBasicMaterial({
@@ -95,6 +113,7 @@ function ThreeScene({ geoJSON }) {
       transparent: true,
       opacity: 0.7,
     });
+
     const highlightMesh = new THREE.Mesh(sphereGeometry, highlightMaterial);
     scene.add(highlightMesh);
 
@@ -102,7 +121,6 @@ function ThreeScene({ geoJSON }) {
     setHeight(wrapperRef.current.clientHeight);
     setWidth(wrapperRef.current.clientWidth);
     setOffset(wrapperRef.current.getBoundingClientRect());
-    console.log(threeRef.current);
     threeRef.current.innerHTML = '';
     threeRef.current.appendChild(renderer.domElement);
 
@@ -110,6 +128,7 @@ function ThreeScene({ geoJSON }) {
       setHeight(wrapperRef.current.clientHeight);
       setWidth(wrapperRef.current.clientWidth);
       setOffset(wrapperRef.current.getBoundingClientRect());
+      setScrollHeight(window.scrollY);
     }
 
     // add map layers
@@ -206,6 +225,7 @@ function ThreeScene({ geoJSON }) {
           coords={tooltipCoords}
           offset={offset}
           time={endTime}
+          scroll={scrollHeight}
         />
       )}
       <div className="globe-threeCanvas" ref={threeRef} role="presentation" />
@@ -234,4 +254,4 @@ ThreeScene.propTypes = {
   geoJSON: PropTypes.arrayOf(PropTypes.shape({})).isRequired,
 };
 
-export default ThreeScene;
+export default memo(ThreeScene);

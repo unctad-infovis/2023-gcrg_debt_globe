@@ -5,7 +5,7 @@ import ThreeScene from './ThreeScene.jsx';
 
 function App() {
   // Data states.
-  const [data, setData] = useState({});
+  const [data, setData] = useState(null);
 
   useEffect(() => {
     const data_file = window.location.href.includes('unctad.org')
@@ -19,7 +19,7 @@ function App() {
           }
           return response.text();
         })
-        .then((body) => setData(JSON.parse(body)));
+        .then((body) => setData(JSON.parse(body).features));
     } catch (error) {
       console.error(error);
     }
@@ -27,7 +27,7 @@ function App() {
 
   return (
     <div className="app">
-      {data && <ThreeScene geoJSON={data.features || []} />}
+      {data && <ThreeScene geoJSON={data || []} />}
       <noscript>Your browser does not support JavaScript!</noscript>
     </div>
   );

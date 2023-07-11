@@ -14,7 +14,7 @@ function drawHighlight(canvas, geoJSON) {
 
   const mapPath = geoPath().projection(p).context(mapContext);
 
-  mapContext.fillStyle = '#d1b92c'; // XXX the color of the hover
+  mapContext.fillStyle = '#ffcb05'; // XXX the color of the hover
   mapContext.beginPath();
   mapPath(geoJSON);
   mapContext.fill();

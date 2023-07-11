@@ -2,7 +2,7 @@ import React, { useEffect } from 'react';
 import PropTypes from 'prop-types';
 
 function Tooltip({
-  data, coords, offset, time
+  data, coords, offset, time, scroll
 }) {
   const onClickofGlobeCountry = () => {
     const difference = Date.now() - time;
@@ -28,7 +28,7 @@ function Tooltip({
       className="globe-tooltip"
       style={{
         left: coords[0] + 3 - offset.left,
-        top: coords[1] + 3 - offset.top + window.scrollY,
+        top: coords[1] + 3 - offset.top - scroll + window.scrollY,
       }}
     >
       <span className="globe-title">
@@ -53,6 +53,7 @@ Tooltip.propTypes = {
     top: PropTypes.number,
   }).isRequired,
   time: PropTypes.number.isRequired,
+  scroll: PropTypes.number.isRequired,
 };
 
 export default Tooltip;
