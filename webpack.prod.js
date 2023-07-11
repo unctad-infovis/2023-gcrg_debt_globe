@@ -1,11 +1,11 @@
-const { merge } = require('webpack-merge');
-const common = require('./webpack.common.js');
-const name = require('./package.json').name;
-const TerserPlugin = require('terser-webpack-plugin');
-const CssMinimizerPlugin = require('css-minimizer-webpack-plugin');
+const { merge } = require("webpack-merge");
+const common = require("./webpack.common.js");
+const name = require("./package.json").name;
+const TerserPlugin = require("terser-webpack-plugin");
+const CssMinimizerPlugin = require("css-minimizer-webpack-plugin");
 
 module.exports = merge(common, {
-  mode:'production',
+  mode: "production",
   optimization: {
     minimize: true,
     minimizer: [
@@ -14,17 +14,15 @@ module.exports = merge(common, {
         terserOptions: {
           sourceMap: true,
           compress: {
-            drop_console: true
-          }
+            drop_console: true,
+          },
         },
-        test: /\.js(\?.*)?$/i
+        test: /\.js(\?.*)?$/i,
       }),
       new CssMinimizerPlugin({
-        test: /\.css(\?.*)?$/i
+        test: /\.css(\?.*)?$/i,
       }),
     ],
   },
-  plugins: [
-    
-  ]
+  plugins: [],
 });
