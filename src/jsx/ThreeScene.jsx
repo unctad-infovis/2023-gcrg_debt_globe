@@ -162,14 +162,11 @@ function ThreeScene({ geoJSON }) {
         const country = getCountry(lat, long, geoJSON);
 
         if (country) {
-          highlightMaterial.map = drawHighlight(
-            highlightRef.current,
-            country.feature
-          );
+          highlightMaterial.map = drawHighlight(highlightRef.current, country);
 
           threeRef.current.style.cursor = 'pointer';
 
-          setTooltipData(country);
+          setTooltipData(country[0]);
           setTooltipCoords([
             xScale((event.clientX / width) * 2 - 1),
             yScale(-(event.clientY / height) * 2 + 1),

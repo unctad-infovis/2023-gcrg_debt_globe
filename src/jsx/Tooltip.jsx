@@ -10,7 +10,9 @@ function Tooltip({
     if (difference < 200) {
       const url = window.location.href.includes('unctad.org')
         ? `/world-of-debt/debt-at-a-glance?id=${data.id}`
-        : `https://unctad.org/world-of-debt/debt-at-a-glance?id=${data.id}`;
+        : `https://unctad.org/world-of-debt/debt-at-a-glance?id=${
+          data.id || data.properties.id
+        }`;
 
       window.location = url;
     }
@@ -33,7 +35,7 @@ function Tooltip({
     >
       <span className="globe-title">
         {' '}
-        {data.id_display}
+        {data.id_display || data.properties.id_display}
       </span>
 
       <hr className="globe-hr" />
@@ -44,8 +46,12 @@ function Tooltip({
 
 Tooltip.propTypes = {
   data: PropTypes.shape({
-    id_display: PropTypes.string.isRequired,
+    id_display: PropTypes.string,
     id: PropTypes.string,
+    properties: PropTypes.shape({
+      id_display: PropTypes.string,
+      id: PropTypes.string,
+    }),
   }).isRequired,
   coords: PropTypes.arrayOf(PropTypes.number).isRequired,
   offset: PropTypes.shape({

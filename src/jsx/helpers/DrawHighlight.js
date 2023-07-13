@@ -11,13 +11,14 @@ function drawHighlight(canvas, geoJSON) {
   if (!geoJSON || !mapContext) {
     return null;
   }
-
   const mapPath = geoPath().projection(p).context(mapContext);
 
-  mapContext.fillStyle = '#ffcb05'; // XXX the color of the hover
-  mapContext.beginPath();
-  mapPath(geoJSON);
-  mapContext.fill();
+  for (let i = 0; i < geoJSON.length; i++) {
+    mapContext.fillStyle = '#ffcb05'; // XXX the color of the hover
+    mapContext.beginPath();
+    mapPath(geoJSON[i].feature ? geoJSON[i].feature : geoJSON[i]);
+    mapContext.fill();
+  }
 
   const texture = new Texture(mapContext.canvas);
   texture.needsUpdate = true;
